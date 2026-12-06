@@ -17,6 +17,7 @@ import {
   student,
 } from "@/data/student";
 import { formatPHP } from "@/lib/format";
+import { loginSchema } from "@/lib/auth-schema";
 
 export default function LoginPage() {
   const router = useRouter();
