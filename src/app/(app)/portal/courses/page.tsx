@@ -1,7 +1,11 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, MapPin, User } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { StatusChip } from "@/components/portal/status-chip";
+import { Skeleton } from "@/components/ui/skeleton";
 import { schedule, student, subjects, weekdays } from "@/data/student";
 import { computeGwa, formatGrade, remarksForGrade } from "@/lib/grades";
 
@@ -17,7 +21,27 @@ const categoryTone = {
 } as const;
 
 export default function CoursesPage() {
+  const [loading, setLoading] = useState(true);
   const q2 = computeGwa(subjects, "q2") ?? 0;
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 700);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="h-8 w-32 rounded bg-surface-2" />
+        <div className="h-10 w-2/3 max-w-md rounded bg-surface-2" />
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+            <div key={i} className="h-56 rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+          ))}
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
