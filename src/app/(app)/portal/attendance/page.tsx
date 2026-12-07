@@ -1,9 +1,14 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 import { CircleCheck, Clock, TriangleAlert } from "lucide-react";
 import { ProgressRing } from "@/components/motion/progress-ring";
 import { Reveal } from "@/components/motion/reveal";
 import { StatCard } from "@/components/portal/stat-card";
 import { StatusChip } from "@/components/portal/status-chip";
 import { Timeline } from "@/components/portal/timeline";
+import { Skeleton } from "@/components/ui/skeleton";
 import { attendanceLog, student, subjects } from "@/data/student";
 import { attendanceRate } from "@/lib/grades";
 import { formatDateShort } from "@/lib/format";
@@ -14,6 +19,35 @@ export const metadata = {
 };
 
 export default function AttendancePage() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 700);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="h-8 w-32 rounded bg-surface-2" />
+        <div className="h-10 w-2/3 max-w-md rounded bg-surface-2" />
+        <section className="grid gap-4 sm:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-24 rounded-xl border border-hairline bg-surface-2/60" />
+          ))}
+        </section>
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 h-56 rounded-xl border border-hairline bg-surface-2/60" />
+          <div className="space-y-6">
+            <div className="h-40 rounded-xl border border-hairline bg-surface-2/60" />
+            <div className="h-40 rounded-xl border border-hairline bg-surface-2/60" />
+          </div>
+        </div>
+        <div className="h-40 rounded-xl border border-hairline bg-surface-2/60" />
+      </div>
+    );
+  }
+
   const totals = subjects.reduce(
     (acc, subject) => ({
       present: acc.present + subject.attendance.present,
