@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -41,7 +45,36 @@ const upcomingAssignments = assignments
   .slice(0, 4);
 
 export default function DashboardPage() {
+  const [loading, setLoading] = useState(true);
   const classes = todaySchedule();
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 700);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="h-8 w-32 rounded bg-surface-2" />
+        <div className="h-10 w-2/3 max-w-md rounded bg-surface-2" />
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-24 rounded-xl border border-hairline bg-surface-2/60" />
+          ))}
+        </section>
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 h-56 rounded-xl border border-hairline bg-surface-2/60" />
+          <div className="space-y-6">
+            <div className="h-20 rounded-xl border border-hairline bg-surface-2/60" />
+            <div className="h-20 rounded-xl border border-hairline bg-surface-2/60" />
+            <div className="h-20 rounded-xl border border-hairline bg-surface-2/60" />
+            <div className="h-40 rounded-xl border border-clay/20 bg-clay/10" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
