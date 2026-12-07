@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import {
   ArrowLeft,
   CalendarDays,
@@ -51,14 +51,20 @@ export default function CourseDetailPage({ params }: PageProps<"/portal/courses/
 function CourseDetailFallback() {
   return (
     <div className="space-y-6" aria-busy="true">
-      <div className="h-5 w-32 rounded bg-surface-2" />
+      <div className="h-8 w-32 rounded bg-surface-2" />
       <div className="h-10 w-2/3 max-w-md rounded bg-surface-2" />
       <div className="grid gap-4 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
           <div key={i} className="h-20 rounded-xl border border-hairline bg-surface-2/60" />
         ))}
       </div>
-      <div className="h-72 rounded-xl border border-hairline bg-surface-2/60" />
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2 h-56 rounded-xl border border-hairline bg-surface-2/60" />
+        <div className="space-y-6">
+          <div className="h-40 rounded-xl border border-hairline bg-surface-2/60" />
+          <div className="h-40 rounded-xl border border-hairline bg-surface-2/60" />
+        </div>
+      </div>
     </div>
   );
 }
