@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { BorderBeam } from "@/components/motion/border-beam";
 import { FadeRise } from "@/components/motion/fade-rise";
@@ -20,10 +21,43 @@ import { formatPHP } from "@/lib/format";
 import { loginSchema } from "@/lib/auth-schema";
 
 export default function LoginPage() {
+  const [loading, setLoading] = useState(true);
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 700);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="grid min-h-[100dvh] grid-rows-[auto_1fr] overflow-hidden lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-1">
+        <div className="relative h-44 overflow-hidden sm:h-56 lg:h-auto">
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/55 to-ink/30 lg:bg-gradient-to-br lg:from-ink/85 lg:via-ink/55 lg:to-ink/75" />
+        </div>
+        <div className="flex flex-col bg-paper px-5 py-6 sm:px-8">
+          <div className="flex justify-end">
+            <div className="h-8 w-20 rounded-md bg-surface-2" />
+          </div>
+          <div className="flex flex-1 items-center justify-center py-8">
+            <div className="w-full max-w-sm">
+              <div className="relative overflow-hidden rounded-xl border border-hairline bg-surface p-6 shadow-warm-lg">
+                <div className="h-4 w-16 rounded bg-surface-2 mb-4" />
+                <div className="h-10 w-32 rounded bg-surface-2 mb-2" />
+                <div className="h-4 w-full rounded bg-surface-2 mb-4" />
+                <div className="h-8 w-full rounded bg-surface-2 mb-2" />
+                <div className="h-8 w-full rounded bg-surface-2 mb-4" />
+                <div className="h-8 w-full rounded bg-surface-2" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   const [loading, setLoading] = useState(false);
 
   const fillDemo = () => {
