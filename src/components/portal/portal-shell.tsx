@@ -1,5 +1,6 @@
 "use client";
 
+import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { useEffect, useState, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { CommandPalette } from "./command-palette";
@@ -31,7 +32,9 @@ export function PortalShell({ children }: { children: ReactNode }) {
         id="main-content"
         className="mx-auto w-full max-w-6xl px-4 pt-5 pb-24 lg:px-6 lg:pb-12"
       >
-        {children}
+        <ErrorBoundary>
+          {children}
+        </ErrorBoundary>
       </main>
       <MobileNav />
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
