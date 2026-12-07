@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   BadgeCheck,
@@ -12,6 +15,7 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { StatusChip } from "@/components/portal/status-chip";
+import { Skeleton } from "@/components/ui/skeleton";
 import { RequestDocumentButton } from "@/components/portal/request-document-button";
 import { guardian, student, subjects } from "@/data/student";
 import { computeGwa } from "@/lib/grades";
@@ -22,7 +26,33 @@ export const metadata = {
 };
 
 export default function ProfilePage() {
+  const [loading, setLoading] = useState(true);
   const gwa = computeGwa(subjects, "q2");
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 700);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="h-8 w-32 rounded bg-surface-2" />
+        <div className="h-10 w-2/3 max-w-md rounded bg-surface-2" />
+        <section className="grid gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 h-56 rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+          <div className="space-y-6">
+            <div className="h-40 rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+            <div className="h-40 rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+          </div>
+        </div>
+        <section className="grid gap-6 lg:grid-cols-2">
+          <div className="h-40 rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+          <div className="h-40 rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+        </section>
+      </div>
+    );
+  }
 
   const details = [
     { icon: Fingerprint, label: "LRN", value: student.lrn },
