@@ -1,7 +1,11 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Coffee } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { IcsDownloadButton } from "@/components/portal/ics-download-button";
 import { StatusChip } from "@/components/portal/status-chip";
+import { Skeleton } from "@/components/ui/skeleton";
 import { subjectByCode } from "@/data/dashboard-helpers";
 import { schedule, student, subjects, todayWeekday, weekdays } from "@/data/student";
 import { formatTime } from "@/lib/format";
@@ -13,9 +17,30 @@ export const metadata = {
 };
 
 export default function SchedulePage() {
+  const [loading, setLoading] = useState(true);
   const timeSlots = Array.from(
     new Set(weekdays.flatMap((day) => schedule[day].map((slot) => slot.start)))
   ).sort();
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 700);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="h-8 w-32 rounded bg-surface-2" />
+        <div className="h-10 w-2/3 max-w-md rounded bg-surface-2" />
+        <div className="h-56 overflow-hidden rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <div key={i} className="h-32 rounded-xl border border-hairline bg-surface-2/60 shadow-warm" />
+          ))}
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
