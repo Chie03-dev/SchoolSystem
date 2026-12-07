@@ -39,7 +39,15 @@ function currentTitle(pathname: string): string {
 
 const unread = notifications.filter((n) => !n.read).length;
 
-export function PortalTopbar({ onOpenPalette }: { onOpenPalette: () => void }) {
+export function PortalTopbar({
+  onOpenPalette,
+  onToggleSidebar,
+  sidebarOpen,
+}: {
+  onOpenPalette: () => void;
+  onToggleSidebar: () => void;
+  sidebarOpen?: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -47,6 +55,24 @@ export function PortalTopbar({ onOpenPalette }: { onOpenPalette: () => void }) {
     <header data-print-hide className="sticky top-0 z-20 border-b border-hairline bg-paper">
       <div className="flex h-14 items-center gap-3 px-4 lg:px-6">
         <Link href="/portal/dashboard" className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label={sidebarOpen ? "Close navigation" : "Open navigation"}
+            className="p-1 hover:bg-surface-2 rounded"
+          >
+            <span className="sr-only">{sidebarOpen ? "Close navigation" : "Open navigation"}</span>
+            <svg
+              className="size-5 text-ink-muted"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
           <span
             aria-hidden
             className="grid size-7 place-items-center rounded-md bg-clay font-display text-sm font-semibold text-primary-foreground"

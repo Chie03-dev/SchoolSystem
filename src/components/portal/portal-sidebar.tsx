@@ -17,15 +17,39 @@ function initials(name: string) {
     .join("");
 }
 
-export function PortalSidebar() {
+export function PortalSidebar({
+  sidebarOpen,
+  setSidebarOpen,
+}: {
+  sidebarOpen?: boolean;
+  setSidebarOpen?: (open: boolean) => void;
+}) {
   const pathname = usePathname();
 
   return (
     <aside
       data-print-hide
-      className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-hairline bg-surface lg:flex"
+      className={`fixed inset-y-0 left-0 z-30 w-60 flex-col border-r border-hairline bg-surface ${sidebarOpen ? "lg:hidden block" : "hidden lg:flex"}`}
     >
       <div className="flex h-14 items-center gap-2.5 border-b border-hairline px-5">
+        <button
+          type="button"
+          onClick={() => setSidebarOpen?.(false)}
+          aria-label="Close navigation"
+          className="lg:hidden p-1 hover:bg-surface-2 rounded"
+        >
+          <span className="sr-only">Close navigation</span>
+          <svg
+            className="size-5 text-ink-muted"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
         <Link href="/" className="flex items-center gap-2.5">
           <BrandMark />
           <span className="font-display text-lg leading-none font-semibold tracking-tight">
