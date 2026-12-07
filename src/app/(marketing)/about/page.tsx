@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/marketing/cta-band";
 import { FeatureGrid } from "@/components/marketing/feature-grid";
 import { Hero } from "@/components/marketing/hero";
 import { HowItWorks } from "@/components/marketing/how-it-works";
+import { SkipLink } from "@/components/skip-link";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
@@ -43,10 +44,13 @@ export default function AboutPage() {
 
   return (
     <>
-      <Hero />
-      <FeatureGrid />
-      <HowItWorks />
-      <CtaBand />
+      <SkipLink label="Skip to main content" targetId="main-content" />
+      <main id="main-content">
+        <Hero />
+        <FeatureGrid />
+        <HowItWorks />
+        <CtaBand />
+      </main>
     </>
   );
 }
